@@ -8,6 +8,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -65,12 +66,12 @@ class ProfileViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setName(value: String) {
+    fun updateName(value: String) {
         name = value
         viewModelScope.launch { store.edit { it[NAME_KEY] = value } }
     }
 
-    fun setBirthDate(date: LocalDate?) {
+    fun updateBirthDate(date: LocalDate?) {
         birthDate = date
         viewModelScope.launch {
             store.edit { prefs ->
@@ -143,7 +144,7 @@ fun ProfileScreen(vm: ProfileViewModel, onPreview: () -> Unit) {
 
         OutlinedTextField(
             value = vm.name,
-            onValueChange = vm::setName,
+            onValueChange = { vm.updateName(it) },
             placeholder = { Text("Namamu") },
             singleLine = true,
             shape = RoundedCornerShape(14.dp),
@@ -162,7 +163,7 @@ fun ProfileScreen(vm: ProfileViewModel, onPreview: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(8.dp))
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(
                 onClick = { showPicker = true },
                 shape = RoundedCornerShape(14.dp)
@@ -173,7 +174,7 @@ fun ProfileScreen(vm: ProfileViewModel, onPreview: () -> Unit) {
                 )
             }
             if (birth != null) {
-                TextButton(onClick = { vm.setBirthDate(null) }) { Text("Hapus") }
+                TextButton(onClick = { vm.updateBirthDate(null) }) { Text("Hapus") }
             }
         }
 
@@ -222,7 +223,7 @@ fun ProfileScreen(vm: ProfileViewModel, onPreview: () -> Unit) {
             confirmButton = {
                 TextButton(onClick = {
                     state.selectedDateMillis?.let { ms ->
-                        vm.setBirthDate(Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate())
+                        vm.updateBirthDate(Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate())
                     }
                     showPicker = false
                 }) { Text("Pilih") }
