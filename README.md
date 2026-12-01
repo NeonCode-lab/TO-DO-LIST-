@@ -6,6 +6,7 @@ Aplikasi to do list Android dengan Kotlin dan Jetpack Compose.
 - Kategori: Pribadi, Kerja, Belanja, Belajar
 - Tenggat tanggal, tugas yang lewat tenggat ditandai merah
 - Filter status dan kategori, progress harian
+- Dinding: tempel quote dan harapan sebagai kertas yang dipaku di dinding
 - Tersimpan permanen (DataStore), mode terang dan gelap otomatis
 
 ## Unduh APK
